@@ -1,0 +1,595 @@
+================================================================================
+ SMART HOME ENERGY MANAGEMENT SYSTEM (SHEMS)
+ BUSINESS AND SYSTEM REQUIREMENTS SPECIFICATION
+      + STAKEHOLDERS AND THEIR REQUIREMENTS
+================================================================================
+
+TABLE OF CONTENTS
+  1. Introduction
+  2. Business Requirements
+  3. Stakeholders and Their Requirements
+  4. System (Functional) Requirements, by Subsystem
+  5. Data Requirements and Business Rules
+  6. Non-Functional Requirements
+  7. Reporting and Analytics Requirements
+  8. Assumptions and exclusions
+  9. Traceability: Requirements -> Subsystems -> system records
+
+
+================================================================================
+1. INTRODUCTION
+================================================================================
+
+1.1 Purpose
+  This document specifies the business and system requirements of the Smart
+  Home Energy Management System (SHEMS), a system for monitoring and
+  controlling energy consumption across smart devices in residential or
+  commercial buildings. It also identifies the stakeholders and the
+  requirements each of them places on the system.
+
+1.2 System description
+  The system registers homes, rooms and connected devices, collects real-time
+  and historical energy readings, applies automation rules such as turning off
+  devices at scheduled times, and generates alerts when consumption exceeds
+  thresholds. It also calculates monthly bills based on tariff structures and
+  provides analytics on usage trends and top-consuming devices.
+
+1.3 Scope
+  In scope:
+   - Multi-tenant access control (organizations, users, roles, permissions)
+   - Spatial topology (buildings, floors, spaces, electrical panels, circuits)
+   - Hardware catalog and asset lifecycle (devices, gateways, firmware,
+     warranty, maintenance)
+   - Metering and telemetry (utility meters, device readings, sensors)
+   - Distributed energy resources: solar, inverters, batteries, EV charging
+   - Threshold policies, alerts, escalation and acknowledgment
+   - Automation rules, scenes, manual commands, demand response
+   - Utility accounts, tariffs, tax/fee rules, monthly bills and payments
+   - Dashboards, saved reports and scheduled reports
+
+1.4 System Decomposition (6 subsystems)
+   1. Access, Governance & Analytics
+   2. Spatial Topology, Thresholds & Alerting
+   3. Utility Accounts, Tariffs & Billing
+   4. Automation, Control & Demand Response
+   5. Hardware Catalog, Smart Devices & Lifecycle
+   6. Metering, Telemetry & DER Sustainability
+
+1.5 Definitions
+   Building ........ A residential or commercial site under monitoring
+   Space ........... A room/zone on a floor of a building
+   Smart Device .... A controllable or monitored appliance/HVAC/EV charger
+   Gateway Hub ..... A local hub that connects devices to the platform
+   Monitored Entity  Anything that can be watched or alerted on (building,
+                     hardware asset, space or circuit)
+   Tariff Plan ..... A utility pricing structure (tiered and/or time-of-use)
+   DR .............. Demand Response (utility-requested load reduction)
+   DER ............. Distributed Energy Resources (solar, battery, inverter)
+   Scene ........... A saved set of device states applied together
+   Threshold Policy  A limit on a metric that, when breached, raises an alert
+
+
+================================================================================
+2. BUSINESS REQUIREMENTS
+================================================================================
+
+2.1 Business Objectives
+  BO-1  Reduce energy consumption and cost for residential and commercial
+        building owners.
+  BO-2  Give users real-time and historical visibility into energy usage per
+        building, space, circuit and device.
+  BO-3  Detect abnormal consumption and device faults early and notify the
+        right people automatically.
+  BO-4  Automate energy-saving behavior (schedules, rules, scenes) to reduce
+        manual effort.
+  BO-5  Produce accurate monthly bills that follow utility tariff structures,
+        taxes and fees.
+  BO-6  Support participation in utility demand response programs and
+        integration of solar, battery and EV charging.
+  BO-7  Support organizations managing many buildings with controlled,
+        auditable access.
+  BO-8  Reduce downtime and cost through hardware lifecycle, firmware and
+        maintenance management.
+
+2.2 Business Requirements
+  BR-01  The business shall register organizations that own one or more
+         buildings, and each building shall be either residential or
+         commercial.
+  BR-02  The business shall model each building's physical layout (floors and
+         spaces) and electrical layout (panels and circuits).
+  BR-03  The business shall register all connected hardware, link each unit to
+         an equipment model and manufacturer, and track its lifecycle.
+  BR-04  The business shall collect real-time and historical readings from
+         utility meters, smart devices, environmental sensors and solar/
+         battery inverters.
+  BR-05  The business shall let users define consumption thresholds and shall
+         raise alerts when they are exceeded, escalating unacknowledged
+         alerts.
+  BR-06  The business shall let users automate device behavior through rules
+         (triggers, conditions, actions), scenes and schedule overrides.
+  BR-07  The business shall calculate monthly bills from metered usage, the
+         subscribed tariff plan (tiered and time-of-use), taxes and fees, and
+         record payments.
+  BR-08  The business shall provide analytics: usage trends, top-consuming
+         devices, comparisons and goal tracking.
+  BR-09  The business shall allow enrollment in utility demand response
+         programs and measure committed versus actual reduction.
+  BR-10  The business shall restrict access by role and building, and keep an
+         audit trail of significant actions.
+  BR-11  The business shall manage maintenance of equipment through tickets,
+         logs, warranties and calibration records.
+  BR-12  The business shall deliver periodic reports to subscribed recipients.
+
+2.3 Business Success Criteria (measurable)
+  - Alerts reach the responsible user within the configured evaluation window.
+  - Bills generated by the system match the tariff rules for the period.
+  - Every control command is recorded with its issuer/source and its outcome.
+  - Every user action on a protected resource is permission-checked.
+  - Reports can be produced for any building, period and granularity.
+
+
+================================================================================
+3. STAKEHOLDERS AND THEIR REQUIREMENTS
+================================================================================
+
+Stakeholder summary
+  S1  Homeowner / Residential Occupant
+  S2  Commercial Facility / Energy Manager
+  S3  Organization Administrator
+  S4  System Administrator (platform owner)
+  S5  Maintenance Technician
+  S6  Utility Provider
+  S7  Finance / Billing Officer
+  S8  Hardware Manufacturer / Vendor
+  S9  Report Recipient / Executive / Sustainability Officer
+  S10 Service operations
+  S11 Regulators / Tax Authorities (external)
+
+---------------------------------------------------------------------------
+S1  HOMEOWNER / RESIDENTIAL OCCUPANT
+  Interest: Lower bills, comfort, simple control of home devices.
+  Requirements:
+   S1-R1  Register my home, rooms and devices (dwelling type, occupant count).
+   S1-R2  See live and historical consumption per room, circuit and device.
+   S1-R3  Turn devices on/off and adjust settings manually.
+   S1-R4  Create rules such as "turn off device X at 11 PM" and scenes such as
+          "Away" or "Night".
+   S1-R5  Receive alerts when consumption exceeds my thresholds, via my
+          preferred channel (email, SMS, push), respecting quiet hours.
+   S1-R6  Acknowledge or snooze alerts.
+   S1-R7  View my monthly bill, its line items, taxes and payment status.
+   S1-R8  See my top-consuming devices and usage trends.
+   S1-R9  Set energy goals (e.g., reduce monthly kWh) and track progress.
+   S1-R10 Monitor my solar production, battery state and EV charging sessions.
+   S1-R11 Choose my preferred language and manage my phone numbers.
+
+---------------------------------------------------------------------------
+S2  COMMERCIAL FACILITY / ENERGY MANAGER
+  Interest: Operating cost, peak-demand charges, compliance, efficiency score.
+  Requirements:
+   S2-R1  Register commercial buildings with category, operating hours and a
+          target Energy Star score.
+   S2-R2  Manage multiple buildings, floors and spaces, with occupancy
+          capacity and target temperatures.
+   S2-R3  Monitor panel and circuit loads and flag critical-load circuits.
+   S2-R4  Define threshold policies per building, space, circuit or device,
+          with severity and evaluation window.
+   S2-R5  Define escalation policies (steps, wait minutes, notify role).
+   S2-R6  Apply schedule overrides (holidays, special events) that suspend
+          automation rules for a time window.
+   S2-R7  Group devices and control them together.
+   S2-R8  Enroll buildings in DR programs and track committed vs. actual
+          reduction.
+   S2-R9  Build dashboards with widgets and save/schedule reports.
+   S2-R10 Analyze peak demand, time-of-use cost and utility bill breakdown.
+
+---------------------------------------------------------------------------
+S3  ORGANIZATION ADMINISTRATOR
+  Interest: Control who can see and do what within the organization.
+  Requirements:
+   S3-R1  Maintain the organization profile (name, tax ID, industry, billing
+          email, website).
+   S3-R2  Add users to the organization with a role and job title.
+   S3-R3  Assign users roles per building, with optional expiry.
+   S3-R4  Define custom roles and assign permissions to them.
+   S3-R5  Disable or suspend user accounts.
+   S3-R6  View the audit log of who changed what and when.
+   S3-R7  Revoke active user sessions.
+
+---------------------------------------------------------------------------
+S4  SYSTEM ADMINISTRATOR (PLATFORM OWNER)
+  Interest: Platform security, reliability, and data integrity.
+  Requirements:
+   S4-R1  Maintain system-default roles and the permission catalog.
+   S4-R2  Securely store credentials (password hashes, session token hashes).
+   S4-R3  Monitor gateway connectivity (heartbeat, connection status).
+   S4-R4  Manage firmware releases and mandatory updates, run firmware update
+          jobs and see failures.
+   S4-R5  Ensure alert delivery logs capture success/failure and error text.
+   S4-R6  Back up data and apply database-level user control.
+
+---------------------------------------------------------------------------
+S5  MAINTENANCE TECHNICIAN
+  Interest: Know what is broken, where, and its history.
+  Requirements:
+   S5-R1  Receive assigned maintenance tickets with priority and issue summary.
+   S5-R2  See the asset, its model, serial number, warranty and install date.
+   S5-R3  Log work performed, labor minutes and parts cost against a ticket.
+   S5-R4  Close tickets and record resolution time.
+   S5-R5  Record meter calibration (date, certificate, drift, next due date).
+   S5-R6  Receive tickets generated automatically from alerts.
+
+---------------------------------------------------------------------------
+S6  UTILITY PROVIDER
+  Interest: Peak-load management, correct metering and billing.
+  Requirements:
+   S6-R1  Publish tariff plans (tiers, time-of-use windows, fixed charges).
+   S6-R2  Offer DR programs with incentive rate, event limits and notice time.
+   S6-R3  Issue DR events with a requested reduction (kW) and time window.
+   S6-R4  Receive verified participation and actual reduction results.
+   S6-R5  Receive accurate import/export meter readings for billing and net
+          metering.
+
+---------------------------------------------------------------------------
+S7  FINANCE / BILLING OFFICER
+  Interest: Accurate costs, due dates, reconciliation.
+  Requirements:
+   S7-R1  Link each building to a utility account with contract dates and
+          status.
+   S7-R2  Record tariff subscriptions over time (effective from/to).
+   S7-R3  See each monthly bill: period, issue/due dates, line items, tax and
+          total due.
+   S7-R4  Record payments and allocate each completed payment to one or more bills.
+   S7-R5  Track payment status (unpaid, partial, paid, overdue).
+   S7-R6  Apply taxes and fees by jurisdiction and calculation type.
+
+---------------------------------------------------------------------------
+S8  HARDWARE MANUFACTURER / VENDOR
+  Interest: Correct model data, firmware distribution, support.
+  Requirements:
+   S8-R1  Be registered with support contacts and country of origin.
+   S8-R2  Have equipment models and spec sheets cataloged.
+   S8-R3  Publish firmware releases (version, checksum, notes, mandatory flag).
+   S8-R4  Provide warranty terms for covered assets.
+
+---------------------------------------------------------------------------
+S9  REPORT RECIPIENT / EXECUTIVE / SUSTAINABILITY OFFICER
+  Interest: Periodic summaries and sustainability progress.
+  Requirements:
+   S9-R1  Subscribe to scheduled reports (PDF/CSV etc.) on a cron schedule.
+   S9-R2  View shared dashboards.
+   S9-R3  See solar generation, net energy and goal progress.
+   S9-R4  View top-N reports by building, device or cost.
+
+---------------------------------------------------------------------------
+S10 SERVICE OPERATIONS
+  Interest: Recoverability and continuity of service.
+  Requirements
+   S10-R1 Restore readings, billing and device records after a service failure.
+   S10-R2 Identify missing gateway heartbeats and expired sessions.
+   S10-R3 Restrict operational access and retain a history of changes.
+
+---------------------------------------------------------------------------
+S11 REGULATORS / TAX AUTHORITIES (EXTERNAL)
+  Interest: Correct taxes, data retention, auditability.
+  Requirements:
+   S11-R1 Bills show tax rules applied with rate and calculated tax.
+   S11-R2 Audit trail retained for significant changes.
+
+
+================================================================================
+4. SYSTEM (FUNCTIONAL) REQUIREMENTS, BY SUBSYSTEM
+================================================================================
+
+--- SUBSYSTEM 1: ACCESS, GOVERNANCE & ANALYTICS ---
+  FR-1.01 The system shall register organizations (OrgName, TaxID,
+          IndustryType, BillingEmail, Website).
+  FR-1.02 The system shall register users (full name, unique email, password
+          hash, one or more phone numbers, account status, preferred language,
+          creation date).
+  FR-1.03 The system shall link users to organizations with a role, join date
+          and job title (USER_ORG_MEMBERSHIP).
+  FR-1.04 The system shall assign users a role per building with assignment
+          date and optional expiry (HAS_BUILDING_ROLE).
+  FR-1.05 The system shall define roles (name, description, system-default
+          flag) and permissions (code, resource scope, action type) and map
+          roles to permissions (many-to-many).
+  FR-1.06 The system shall create user sessions (token hash, IP, user agent,
+          issue, expiry, revocation time) and support revoking sessions.
+  FR-1.07 The system shall record an audit log entry for each significant
+          action (actor, action verb, target entity type/ID, time, change
+          payload).
+  FR-1.08 The system shall store per-user notification channels (type,
+          destination, verified flag, quiet hours), a channel exists only for
+          its user.
+  FR-1.09 The system shall let users create dashboards (name, shared flag),
+          optionally scoped to a building, and add widgets (title, chart type,
+          metric query, refresh interval, grid position).
+  FR-1.10 The system shall let users save report definitions (type, filter
+          criteria JSON, time granularity, top-N limit) scoped to zero or more
+          buildings.
+  FR-1.11 The system shall let a saved report have schedules (cron expression,
+          output format, active flag, last run) and recipients (with
+          subscription date).
+
+--- SUBSYSTEM 2: SPATIAL TOPOLOGY, THRESHOLDS & ALERTING ---
+  FR-2.01 The system shall register buildings (address, city, postal code,
+          country, latitude/longitude, time zone, gross area, year built) and
+          optionally link each to an owning organization.
+  FR-2.02 The system shall classify each building as Residential (dwelling
+          type, occupant count) or Commercial (category, operating hours,
+          target Energy Star score).
+  FR-2.03 The system shall compute floor count from the building's floors
+          (derived).
+  FR-2.04 The system shall register floors (number, label, area) and spaces
+          (code, type, area, occupancy capacity, target temperature) within a
+          floor.
+  FR-2.05 The system shall register electrical panels (rated amperage,
+          voltage, phase type, location note) per building and circuits
+          (breaker slot, amps, type, critical-load flag) per panel.
+  FR-2.06 The system shall treat buildings, hardware assets, spaces and
+          circuits as monitored entities that thresholds, conditions and
+          faults can target.
+  FR-2.07 The system shall define threshold policies (metric, upper/lower
+          limit, evaluation window, severity, active flag) on a monitored
+          entity, optionally using an escalation policy.
+  FR-2.08 The system shall define escalation policies with ordered steps
+          (wait minutes, notify method, role to notify) and a repeat
+          interval.
+  FR-2.09 The system shall raise alerts of two kinds: Threshold alerts
+          (observed value, breached limit, derived excess) and Fault alerts
+          (fault code, diagnostics payload).
+  FR-2.10 The system shall derive alert status and duration from trigger and
+          resolve times.
+  FR-2.11 The system shall log each delivery attempt of an alert (time,
+          channel, status, error message).
+  FR-2.12 The system shall record acknowledgments (user, type, comment, time,
+          snooze-until) against alerts.
+  FR-2.13 The system shall allow an alert to generate a maintenance ticket.
+
+--- SUBSYSTEM 3: UTILITY ACCOUNTS, TARIFFS & BILLING ---
+  FR-3.01 The system shall register utility providers (name, service region,
+          support phone, website).
+  FR-3.02 The system shall register utility accounts (account number,
+          customer name/type, contract dates, status) serving a building.
+  FR-3.03 The system shall define tariff plans offered by a provider (name,
+          type, currency, fixed monthly charge, effective dates).
+  FR-3.04 The system shall define tiered pricing (tier number, min/max kWh,
+          rate per kWh, min derived from previous tier) per plan.
+  FR-3.05 The system shall define time-of-use windows (season, day type, start/
+          end time, rate per kWh, demand charge per kW) per plan.
+  FR-3.06 The system shall record tariff subscriptions of an account over time
+          (effective from/to) referencing a tariff plan.
+  FR-3.07 The system shall define tax and fee rules (name, calculation type,
+          rate/amount, jurisdiction).
+  FR-3.08 The system shall generate monthly bills per account (period, issue
+          and due dates) with line items (category, description, quantity,
+          unit rate, derived amount).
+  FR-3.09 The system shall derive period days, total energy kWh, subtotal, tax
+          amount, total due and payment status for each bill.
+  FR-3.10 The system shall record which tax/fee rules applied to a bill, with
+          applied rate and calculated tax.
+  FR-3.11 The system shall record payments (date, amount, method, transaction
+          reference, status) and allocate each completed payment to one or more bills.
+          Pending and failed attempts have no allocations.
+
+--- SUBSYSTEM 4: AUTOMATION, CONTROL & DEMAND RESPONSE ---
+  FR-4.01 The system shall let users create automation rules (name,
+          description, enabled flag, priority, logic operator AND/OR, cooldown
+          seconds).
+  FR-4.02 Each rule shall have at least one trigger (schedule/cron or event
+          source), zero or more conditions (metric, operator, threshold,
+          unit, evaluated on a monitored entity) and at least one action
+          (command name, parameters, delay) targeting smart devices.
+  FR-4.03 The system shall support schedule overrides on a building (reason,
+          start, end, mode) that can suspend selected rules.
+  FR-4.04 The system shall define scenes (name, icon, description) that
+          configure several devices to target states/values.
+  FR-4.05 The system shall record every control command sent to a smart device
+          (type, payload, issue time, execution time, status, derived latency)
+          and classify its source: Manual (issuing user), Rule (triggering
+          rule), Scene (scene), or Demand Response (DR event).
+  FR-4.06 The system shall let utility providers offer DR programs (incentive
+          rate per kWh, max events per year, notice lead time).
+  FR-4.07 The system shall let buildings enroll in DR programs (enrolled-at,
+          committed reduction kW, opt-in status).
+  FR-4.08 The system shall let programs issue DR events (start, end, requested
+          reduction kW, status, derived duration hours) and record building
+          participation (response status, actual reduction kW).
+
+--- SUBSYSTEM 5: HARDWARE CATALOG, SMART DEVICES & LIFECYCLE ---
+  FR-5.01 The system shall register manufacturers (name, support email/URL,
+          country of origin) and the equipment models they produce (model
+          number, spec sheet URL).
+  FR-5.02 The system shall register smart device models (rated and standby
+          power, communication protocol, multiple supported commands).
+  FR-5.03 The system shall manage firmware releases per model (version,
+          release date, SHA-256 checksum, notes, mandatory flag).
+  FR-5.04 The system shall register hardware assets (serial number, install
+          date, operational state, derived age) as instances of a model, of
+          type: electrical panel, gateway hub, smart device, utility meter,
+          environmental sensor, inverter, or battery storage.
+  FR-5.05 The system shall register gateway hubs (MAC, local IP, heartbeat,
+          derived connection status) housed in a space.
+  FR-5.06 The system shall register smart devices housed in a space, optionally
+          powered by a circuit and connected via a gateway, and optionally
+          specialized as HVAC device (BTU rating, min/max temperature), smart
+          appliance (load priority, dimming, cycle duration) or EV charger
+          (connector type, max kW, V2G support).
+  FR-5.07 The system shall organize devices into device groups (name, type,
+          creation date) with membership date.
+  FR-5.08 The system shall run firmware update jobs for an asset using a
+          release (scheduled/started/completed times, status, failure reason).
+  FR-5.09 The system shall record warranties for assets (provider, policy
+          number, dates, terms, derived expired flag).
+  FR-5.10 The system shall manage maintenance tickets (number, summary,
+          priority, status, opened/closed, derived resolution hours) for
+          assets, optionally from an alert and assigned to a user, with
+          maintenance logs (work, time, labor minutes, parts cost, logging
+          user).
+
+--- SUBSYSTEM 6: METERING, TELEMETRY & DER SUSTAINABILITY ---
+  FR-6.01 The system shall register utility meters per panel (type,
+          directionality, unit, primary-billing flag) optionally linked to a
+          utility account.
+  FR-6.02 The system shall store meter readings (timestamp, import kWh, export
+          kWh, peak demand kW, source, derived net kWh).
+  FR-6.03 The system shall store device readings (time, watts, kWh, voltage,
+          amps, power factor, status snapshot).
+  FR-6.04 The system shall register environmental sensors in spaces (measured
+          metrics, calibration date) and store sensor readings (sample time and battery level once,
+          with one value per supported metric at that time).
+  FR-6.05 The system shall record meter calibration (date, certificate, drift
+          percent, technician, next due date).
+  FR-6.06 The system shall register solar arrays (name, rated kW, panel count,
+          tilt, azimuth, commission date) connected to inverters. Inverters
+          feed panels and may store energy in battery storage
+          (capacity, charge/discharge kW, minimum reserve).
+  FR-6.07 The system shall store generation readings per inverter (interval solar kWh, solar kW,
+          battery flow kW, battery SoC, inverter temperature).
+  FR-6.08 The system shall record EV charging sessions per charger (start,
+          end, target SoC, energy delivered, derived duration).
+  FR-6.09 A site manager can set a positive import or net-energy budget
+          for a period. Progress is the percentage of the budget used.
+
+
+================================================================================
+5. DATA REQUIREMENTS AND BUSINESS RULES
+================================================================================
+
+5.1 Generalization / Specialization Rules (ISA)
+  DR-1  Monitored Entity = Building | Hardware Asset | Space | Circuit
+        (disjoint, total).
+  DR-2  Building = Residential | Commercial (disjoint, total).
+  DR-3  Alert = Threshold Alert | Fault Alert (disjoint, total).
+  DR-4  Control Command = Manual | Rule | Scene | DR Command (disjoint, total).
+  DR-5  Hardware Asset = Electrical Panel | Gateway Hub | Smart Device |
+        Utility Meter | Environmental Sensor | Inverter | Battery Storage
+        (disjoint, total).
+  DR-6  Smart Device may be HVAC Device | Smart Appliance | EV Charger
+        (disjoint, partial).
+  DR-7  Equipment Model may be a Smart Device Model (disjoint, partial).
+
+5.2 Dependent (Weak) Entities and Their Owners
+  Notification Channel (User), Dashboard Widget (Dashboard), Floor (Building),
+  Escalation Step (Escalation Policy), Alert Delivery Log (Alert),
+  Tariff Subscription (Utility Account), Tariff Tier and Time-of-Use Window
+  (Tariff Plan), Bill Line Item (Monthly Bill), Rule Trigger, Rule Condition,
+  Rule Action (Automation Rule), Firmware Release (Equipment Model),
+  Maintenance Log (Maintenance Ticket), Calibration Record and Meter Reading
+  (Utility Meter), Device Reading (Smart Device), Sensor Sample (Environmental Sensor),
+  Sensor Reading (Sensor Sample), Generation Reading (Inverter).
+
+5.3 Business Rules
+  BRL-01 A building belongs to at most one organization.
+  BRL-02 A building must have at least one floor and at least one panel.
+  BRL-03 Every space belongs to exactly one floor. Every circuit belongs to exactly one
+         panel.
+  BRL-04 A user may hold different roles in different buildings and
+         organizations.
+  BRL-05 A role must have at least one permission.
+  BRL-06 A building must have at least one user role assignment.
+  BRL-07 A threshold policy targets exactly one monitored entity.
+  BRL-08 A threshold alert belongs to exactly one threshold policy. A fault
+         alert identifies exactly one monitored entity.
+  BRL-09 Each delivery log is tied to one alert and one notification channel.
+  BRL-10 An escalation policy must have at least one step. Each step notifies
+         one role.
+  BRL-11 An automation rule must have at least one trigger and one action.
+  BRL-12 A control command targets exactly one smart device and has exactly
+         one source type.
+  BRL-13 A bill belongs to one utility account and contains at least one line
+         item. A payment may cover many bills and a bill may have many payments.
+  BRL-14 Derived values (floor count, alert status/duration, net kWh, bill
+         totals, line amount, device age, expired flag, latency, durations,
+         goal progress, connection status, minimum kWh of a tier) are computed,
+         not entered.
+  BRL-15 A smart device is housed in exactly one space. It is powered by at
+         most one circuit and connected via at most one gateway.
+  BRL-16 An EV charging session belongs to one EV charger.
+  BRL-17 A DR program belongs to one utility provider. Each event belongs to one
+         program.
+  BRL-18 Passwords and session tokens are stored only as hashes.
+  BRL-19 A device, its circuit and its gateway must serve the same building.
+  BRL-20 Total allocations cannot exceed the payment or the open balance.
+
+
+================================================================================
+6. NON-FUNCTIONAL REQUIREMENTS
+================================================================================
+  NFR-01 Accept concurrent sensor streams and retrieve histories by site and time.
+  NFR-02 Evaluate readings within the policy window and track command latency.
+  NFR-03 Security: Role-based access control, hashed credentials, session
+         expiry/revocation, database user privileges.
+  NFR-04 Auditability: Audit log for significant changes, delivery logs for
+         alerts.
+  NFR-05 Equipment, readings, contracts and payments shall reference valid records.
+  NFR-06 Back up records regularly. Mark a gateway offline after five minutes
+         without a heartbeat and show an unknown state until its first contact.
+  NFR-07 Scalability: Multi-building, multi-organization data separation.
+  NFR-08 Users shall be able to set a preferred language and identify their sites.
+  NFR-09 Changes to current tariffs shall preserve historical assessments.
+  NFR-10 Data retention: Historical readings and bills kept for trend analysis
+         and regulatory needs.
+  NFR-11 Internationalization: Time zones, currencies and tax jurisdictions
+         supported.
+
+
+================================================================================
+7. REPORTING AND ANALYTICS REQUIREMENTS
+================================================================================
+  Energy managers need period-specific device rankings, monthly grid usage,
+  measured solar energy, imports, exports and progress toward site targets.
+  Billing staff need the amounts assessed and paid, open balances and overdue
+  accounts. Site operators need alert frequency, severity and resolution times,
+  warranty coverage, open repairs, calibration deadlines and command history.
+  Utilities need to compare enrollment with actual demand response. Site
+  managers need charging activity and visibility of assigned access rights.
+  Comparisons must use matching periods and compatible units. Missing samples
+  must be distinguished from zero consumption.
+
+================================================================================
+8. ASSUMPTIONS AND EXCLUSIONS
+================================================================================
+Assumptions
+  - Gateways relay device measurements.
+  - Utility rates and tax rules are entered by administrators.
+  - A primary meter records energy purchased from and returned to the grid.
+  - The operating time zone for each site determines its tariff boundaries.
+  - Money is settled to the nearest cent. Rates can use additional precision.
+Out of scope
+  - Physical hardware drivers and real IoT protocol stacks
+  - Online payment gateway integration (only payment records)
+  - Machine-learning prediction of consumption
+
+
+================================================================================
+9. TRACEABILITY: BUSINESS REQUIREMENT -> SUBSYSTEM -> KEY ENTITIES
+================================================================================
+  BR-01  Sub 1,2   Organization, Building, ResidentialBuilding,
+                   CommercialBuilding
+  BR-02  Sub 2     Floor, Space, ElectricalPanel, Circuit
+  BR-03  Sub 5     Manufacturer, EquipmentModel, HardwareAsset, SmartDevice,
+                   GatewayHub, Warranty
+  BR-04  Sub 6     UtilityMeter, MeterReading, DeviceReading,
+                   EnvironmentalSensor, SensorSample, SensorReading, GenerationReading
+  BR-05  Sub 2     ThresholdPolicy, Alert, ThresholdAlert, FaultAlert,
+                   EscalationPolicy, EscalationStep, AlertDeliveryLog,
+                   AlertAcknowledgment, NotificationChannel
+  BR-06  Sub 4     AutomationRule, RuleTrigger, RuleCondition, RuleAction,
+                   Scene, ControlCommand (+ subtypes), ScheduleOverride
+  BR-07  Sub 3     UtilityProvider, UtilityAccount, TariffPlan, TariffTier,
+                   TimeOfUseWindow, TariffSubscription, TaxOrFeeRule,
+                   MonthlyBill, BillLineItem, Payment
+  BR-08  Sub 1,6   Dashboard, DashboardWidget, SavedReportDefinition,
+                   EnergyGoal
+  BR-09  Sub 4     DemandResponseProgram, DemandResponseEvent, DRCommand
+  BR-10  Sub 1     User, Role, Permission, UserSession, AuditLogEntry
+  BR-11  Sub 5,6   MaintenanceTicket, MaintenanceLog, FirmwareRelease,
+                   FirmwareUpdateJob, CalibrationRecord
+  BR-12  Sub 1     SavedReportDefinition, ReportSchedule, (recipient link)
+  DER    Sub 6     SolarArray, Inverter, BatteryStorage, EVChargingSession
+
+================================================================================
+ END OF DOCUMENT
+================================================================================

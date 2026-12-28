@@ -1,0 +1,6 @@
+fastapi==0.141.1
+uvicorn==0.52.1
+PyMySQL[rsa]==1.2.4
+croniter==8.0.1
+tzdata
+reportlab>=4.0,<5

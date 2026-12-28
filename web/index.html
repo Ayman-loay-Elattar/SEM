@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SEM — Energy Control</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/styles.css?v=5">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <button class="brand" data-page="overview" aria-label="Go to overview">
+        <span class="brand-mark"><span></span><span></span><span></span></span>
+        <span>SEM</span>
+      </button>
+      <nav class="nav-list" aria-label="Primary navigation">
+        <button hidden id="dbNav" class="nav-item" data-page="database"><span class="nav-icon">▤</span>Database Management</button>
+        <button hidden id="adminNav" class="nav-item" data-page="admin"><span class="nav-icon">◎</span><span>Administration</span></button>
+        <button class="nav-item active" data-page="overview"><span class="nav-icon">⌂</span><span>Overview</span></button>
+        <button class="nav-item" data-page="analytics"><span class="nav-icon">⌁</span><span>Analytics</span></button>
+        <button class="nav-item" data-page="sites"><span class="nav-icon">▦</span><span>Sites</span></button>
+        <button class="nav-item" data-page="devices"><span class="nav-icon">◫</span><span>Devices</span></button>
+        <button class="nav-item" data-page="alerts"><span class="nav-icon">◇</span><span>Alerts</span><b id="alertBadge">0</b></button>
+        <button class="nav-item" data-page="billing"><span class="nav-icon">◷</span><span>Billing</span></button>
+        <button class="nav-item" data-page="automation"><span class="nav-icon">⌘</span><span>Automation</span></button>
+      <button class="nav-item" data-page="reports"><span class="nav-icon">▥</span>Reports</button>
+<button class="nav-item" data-page="operations"><span class="nav-icon">⚙</span>Operations</button></nav>
+      <div class="sidebar-footer">
+        <div class="account-avatar" id="accountAvatar">AM</div>
+        <div><strong id="accountName">Signed out</strong><small id="accountRole">Facility manager</small></div>
+        <button class="more-button" id="accountMenuButton" aria-label="Account options">•••</button>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow" id="todayLabel">MONDAY, DECEMBER 21</p>
+          <h1 id="pageTitle">Energy overview</h1>
+        </div>
+        <div class="topbar-actions">
+          <input type="date" title="Reporting day" id="asof"><label class="site-select"><span>Site</span><select id="siteSelect"><option value="all">All sites</option></select></label>
+          <button class="icon-button" id="notificationButton" aria-label="Notifications">♢<i></i></button>
+          <button class="primary-button" id="addDeviceButton"><span>＋</span> Add device</button>
+        </div>
+      </header>
+
+      <section id="overviewPage" class="page active">
+        <div class="metric-grid">
+          <article class="metric-card featured">
+            <div class="metric-head"><span>Energy consumed</span><span class="trend positive">Grid</span></div>
+            <div class="metric-value"><strong id="todayEnergy">—</strong><small>kWh</small></div>
+            <div class="mini-bars" id="miniBars"></div>
+          </article>
+          <article class="metric-card">
+            <div class="metric-head"><span>Monthly cost</span><button class="card-menu" title="Open bill details">•••</button></div>
+            <div class="metric-value"><strong id="monthlyCost">—</strong><small></small></div>
+            <div class="cost-track" title="Paid portion of billed charges"><span></span></div>
+            <p class="metric-note">Billed for selected month</p>
+          </article>
+          <article class="metric-card">
+            <div class="metric-head"><span>Registered devices</span><span class="live-dot">Live</span></div>
+            <div class="metric-value"><strong id="activeDevices">—</strong><small></small></div>
+            <div class="device-donut" id="deviceDonut"><div><b>—</b><small>uptime</small></div></div>
+          </article>
+          <article class="metric-card">
+            <div class="metric-head"><span>Solar energy</span><span class="trend positive">Measured</span></div>
+            <div class="metric-value"><strong id="carbonSaved">—</strong><small>kWh</small></div>
+            <div class="leaf-row"><span>◒</span><span>◒</span><span>◒</span><span>◒</span></div>
+          </article>
+        </div>
+
+        <div class="dashboard-grid">
+          <article class="panel chart-panel">
+            <div class="panel-header">
+              <div><p class="panel-kicker">Consumption</p><h2>Energy flow</h2></div>
+              <div class="chart-legend"><span><i class="green"></i>Grid</span><span><i class="orange"></i>Solar</span></div>
+            </div>
+            <canvas id="energyChart" height="260"></canvas>
+          </article>
+          <article class="panel activity-panel">
+            <div class="panel-header"><div><p class="panel-kicker">Live feed</p><h2>Recent activity</h2></div><button class="text-button" data-page="alerts">View all</button></div>
+            <div class="activity-list" id="activityList"></div>
+          </article>
+        </div>
+
+        <div class="lower-grid">
+          <article class="panel site-panel">
+            <div class="panel-header"><div><p class="panel-kicker">Portfolio</p><h2>Top sites</h2></div><button class="text-button" data-page="sites">View all</button></div>
+            <div class="site-list" id="topSites"></div>
+          </article>
+          <article class="panel solar-panel">
+            <div class="panel-header"><div><p class="panel-kicker">Distributed energy</p><h2>Solar production</h2></div><span class="status-pill">30 days</span></div>
+            <canvas id="solarChart" height="180"></canvas>
+          </article>
+        </div>
+      </section>
+
+      <section id="analyticsPage" class="page">
+        <div class="page-heading"><div><p class="panel-kicker">Reporting</p><h2>Performance analytics</h2></div><button class="secondary-button" id="exportButton">Export report</button></div>
+        <div class="analytics-layout">
+          <article class="panel analytics-main"><div class="panel-header"><div><p class="panel-kicker">30-day trend</p><h2>Electricity consumption</h2></div></div><canvas id="analyticsChart" height="320"></canvas></article>
+          <article class="panel breakdown-panel"><p class="panel-kicker">Metered usage</p><h2>Top devices · kWh</h2><div id="costBreakdown"></div></article>
+        </div>
+      </section>
+
+      <section id="sitesPage" class="page">
+        <div class="page-heading"><div><p class="panel-kicker">Portfolio</p><h2>Managed sites</h2></div><button class="primary-button" id="addSiteButton">＋ Add site</button></div>
+        <div class="table-card"><div class="table-toolbar"><label><input id="siteSearch" type="search" placeholder="Search sites…"></label><button class="filter-button">Filter</button></div><div class="responsive-table" id="sitesTable"></div></div>
+      </section>
+
+      <section id="devicesPage" class="page">
+        <div class="page-heading"><div><p class="panel-kicker">Asset inventory</p><h2>Smart devices</h2></div><button class="primary-button" id="devicePageAdd">＋ Register device</button></div>
+        <div class="device-grid" id="deviceGrid"></div>
+      </section>
+
+      <section id="alertsPage" class="page">
+        <div class="page-heading"><div><p class="panel-kicker">Operations</p><h2>Alerts & incidents</h2></div><button class="secondary-button" id="resolveAllButton">Resolve all</button></div>
+        <div class="alert-list" id="alertList"></div>
+      </section>
+
+      <section id="billingPage" class="page">
+        <div class="page-heading"><div><p class="panel-kicker">Finance</p><h2>Utility billing</h2></div><button class="secondary-button" id="billingExport">Export statements</button></div>
+        <div class="billing-summary"><article><span>Outstanding</span><strong id="outstandingAmount">—</strong></article><article><span>Paid</span><strong id="paidTotal">—</strong></article><article><span>Overdue bills</span><strong id="late">—</strong></article></div>
+        <div class="table-card"><div class="responsive-table" id="billsTable"></div></div>
+      </section>
+
+      <section id="automationPage" class="page">
+        <div class="page-heading"><div><p class="panel-kicker">Orchestration</p><h2>Automation rules</h2></div><button class="primary-button" id="createRuleButton">＋ Create rule</button></div>
+        <div class="automation-grid" id="automationGrid"></div>
+      </section>
+    <section class="page" id="reportsPage"><div class="panel"><div class="tools"><select id="reportType"></select><input type="date" id="from" value="2025-01-01"><input type="date" id="to" value="2025-12-31"><button class="primary-button" id="runReport">Run report</button><button class="secondary-button" id="csv">CSV</button><button class="secondary-button" onclick="window.print()">Print / PDF</button></div><p class="metric-note">Dates apply to histories. Catalogs, goals, tickets and sessions show current records. A dash means no observation.</p><div id="reportGrid" class="responsive-table"></div></div></section>
+<section class="page" id="operationsPage"><div class="panel"><p class="panel-kicker">Workspace</p><h2>Operations</h2><div id="tasks"></div></div></section><section class="page" id="databasePage"><div class="panel"><div class="tools">
+<button id="showRecords" class="primary-button">Records</button><button id="showAudit" class="secondary-button">Audit log</button></div>
+<div id="editor"></div><div hidden id="auditPanel"><h3>Audit log · UTC</h3><div class="tools"><button id="newer" class="secondary-button">Newer</button><button id="older" class="secondary-button">Older</button><button id="auditRefresh" class="secondary-button">Refresh</button></div><div class="responsive-table" id="auditRows"></div></div></div></section></main>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+  <dialog id="authDialog">
+    <form id="authForm">
+      <p class="panel-kicker">Smart energy control</p>
+      <h2 id="authTitle">Welcome back</h2>
+      <div class="auth-tabs">
+        <button type="button" class="active" data-auth-tab="login">Sign in</button>
+        <button type="button" data-auth-tab="signup">Create account</button>
+      </div>
+      <label class="dialog-field auth-signup-only" hidden>Name<input id="authName" autocomplete="name"></label>
+      <label class="dialog-field">Email or demo login<input id="authEmail" autocomplete="username" value="shems_app"></label>
+      <label class="dialog-field">Password<input id="authPassword" type="password" autocomplete="current-password" value="Manager-Local-26!"></label>
+      <label class="dialog-field auth-signup-only" hidden>Phone<input id="phone" type="tel"></label>
+      <p id="authError" class="auth-error"></p>
+      <button type="submit" class="primary-button auth-submit" id="authSubmit">Sign in</button>
+      <div class="demo-logins">
+        <button type="button" data-demo-email="shems_app" data-demo-password="Manager-Local-26!">Manager demo</button>
+        <button type="button" data-demo-email="shems_tech" data-demo-password="Repair-Local-26!">Technician demo</button>
+        <button type="button" data-demo-email="shems_readonly" data-demo-password="Viewer-Local-26!">Viewer demo</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="actionDialog"><form method="dialog"><button class="dialog-close" value="cancel" aria-label="Close">×</button><p class="panel-kicker">SEM control</p><h2 id="dialogTitle">Add device</h2><div id="dialogBody"></div><div class="dialog-actions"><button class="secondary-button" value="cancel">Cancel</button><button class="primary-button" id="dialogConfirm" value="default">Confirm</button></div></form></dialog>
+  <script src="/static/app.js?v=mysql"></script>
+  <script src="/static/admin.js"></script>
+<script src="/static/tasks.js"></script></body>
+</html>

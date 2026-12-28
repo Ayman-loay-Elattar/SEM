@@ -1,0 +1,48 @@
+(('8.0.46',),)
+{'account_bill_summary': 600, 'device_activity': 2678, 'v_alert_state': 200, 'v_asset_state': 460, 'v_bill_amounts': 600, 'v_bill_lines': 1698, 'v_building_floors': 50, 'v_charge_timing': 600, 'v_command_timing': 600, 'v_device_energy_by_building': 160, 'v_device_reading_detail': 2678, 'v_event_timing': 12, 'v_goal_state': 50, 'v_grid_flow': 1200, 'v_hourly_building_device_energy': 2665, 'v_monthly_bill_summary': 600, 'v_my_bills': 12, 'v_my_grid': 24, 'v_my_hub_tickets': 2, 'v_my_permissions': 3, 'v_sensor_observations': 1200, 'v_session_state': 996, 'v_tariff_bands': 6, 'v_ticket_timing': 100, 'v_warranty_state': 157}
+21836
+((414,),)
+((0,),)
+(('paid', 500), ('partial', 41), ('unpaid', 59))
+((1, 1, 'sites.manage'), (1, 1, 'tickets.update'), (1, 1, 'energy.read'))
+rejected 1143 select password_hash from USER
+rejected 1143 select token_hash from USER_SESSION
+rejected 1142 delete from ALERT where 0
+rejected 1142 update AUDIT_LOG_ENTRY set action_verb="x" limit 1
+rejected 1142 select * from USER
+rejected 1142 select * from PAYMENT
+rejected 1366 update BILL_TAX_APPLICATION set calculated_tax='banana' limit 1
+rejected 3819 update USER set account_status='bad' limit 1
+rejected 3819 update UTILITY_ACCOUNT set account_status='bad' limit 1
+rejected 3819 update PAYMENT set payment_status='bad' where payment_status='failed
+rejected 3819 update ENERGY_GOAL set target_value=-1 limit 1
+rejected 3819 update ENERGY_GOAL set period_end='2000-01-01' limit 1
+rejected 1644 insert into COMMERCIAL_BUILDING values(1,'office','08:00','17:00',80
+rejected 1644 delete from RULE_TRIGGER where rule_id=1
+rejected 1644 delete from RULE_ACTION_DEVICE where rule_id=1
+rejected 1644 delete from RULE_ACTION where rule_id=1
+rejected 1644 delete from ROLE_PERMISSION where role_id=1
+rejected 1644 delete from BILL_LINE_ITEM where bill_id=101
+rejected 1644 update SMART_DEVICE_CIRCUIT set circuit_id=2020 where target_id=1010
+rejected 1644 update SMART_DEVICE_GATEWAY_HUB set gateway_id=302 where target_id=1
+rejected 1644 update PAYMENT_BILL_ALLOCATION set allocated_amount=9999 limit 1
+rejected 3819 update EV_CHARGING_SESSION set energy_delivered_kwh=-5 limit 1
+rejected 3819 update USER_SESSION set expires_at='2000-01-01' limit 1
+rejected 3819 update AUTOMATION_RULE set logic_operator='BOGUS' limit 1
+rejected 1452 update SENSOR_READING set metric_type='unknown' limit 1
+rejected 1644 insert into TARIFF_SUBSCRIPTION values(1,'2025-01-01',NULL,1)
+rejected 1644 update AUDIT_LOG_ENTRY set action_verb='oops' limit 1
+rejected 1644 DELETE FROM FIRMWARE_RELEASE WHERE model_id=2 AND version_number='2.
+rejected 1644 call sp_validate_integrity()
+rejected 1644 call sp_issue_bill(2,'2026-02-01',1)
+rejected 1452 call sp_ingest_sample(501,'2026-03-02',60,'[{"metric":"unknown","val
+rejected 1644 call sp_open_session('raw','192.0.2.27','regression')
+rejected 1644 call sp_heartbeat(302)
+rejected 1644 call sp_manual_command(1020,'off','{}')
+rejected 1644 call sp_manual_command(1010,'bogus','{}')
+rejected 1644 call sp_revoke_session(201)
+tiered bill ((Decimal('107.15'),),)
+rejected 1644 call sp_post_payment(1,'bad1','ACH',5,'[{"bill_id":5013,"amount":10}
+rejected 1644 call sp_post_payment(1,'bad2','ACH',1000,'[{"bill_id":5013,"amount":
+rejected 1644 call sp_post_payment(1,'bad3','ACH',5,'[{"bill_id":5013,"amount":3}]
+PASS

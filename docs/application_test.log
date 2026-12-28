@@ -1,0 +1,177 @@
+sql/99_reset.sql
+sql/01_schema.sql
+sql/02_seed.sql
+sql/03_views.sql
+sql/04_routines.sql
+sql/05_users.sql
+PASS: 102 tables, 499 columns, 102 ordered primary keys and 135 foreign keys
+sql/99_reset.sql
+sql/01_schema.sql
+sql/02_seed.sql
+sql/03_views.sql
+sql/04_routines.sql
+sql/05_users.sql
+testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+{'id': 1, 'name': 'Bryan Obrien', 'email': 'bryan.obrien1@example.org', 'language': 'en', 'admin': False, 'role': 'manager', 'manage': [1], 'service': [1]} 3 12
+grid 24
+daily 12
+monthly 12
+payments 10
+assignments 2
+panels 3
+groups 3
+scenes 3
+policies 1
+channels 1
+ranking 3
+devices 56
+loads 3
+solar 12
+sensors 24
+goals 1
+billing 12
+lines 32
+taxes 12
+access 3
+alerts 4
+frequency 2
+dr 4
+assets 9
+sessions 13
+inbox 0
+dashboards 1
+spaces 1
+meters 1
+charging 12
+tickets 2
+repairs 0
+warranty 3
+calibration 1
+commands 12
+firmware 1
+testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+2506 2510 5013 51 5012
+PASS
+execution_status	count(*)
+completed	2
+executed	600
+count(*)
+1
+testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+127.0.0.1 - - [22/Dec/2026 13:11:59] "POST / HTTP/1.1" 204 -
+127.0.0.1 - - [22/Dec/2026 13:11:59] "POST / HTTP/1.1" 204 -
+127.0.0.1 - - [22/Dec/2026 13:11:59] "POST / HTTP/1.1" 204 -
+127.0.0.1 - - [22/Dec/2026 13:11:59] "POST / HTTP/1.1" 204 -
+127.0.0.1 - - [22/Dec/2026 13:11:59] "POST / HTTP/1.1" 204 -
+127.0.0.1 - - [22/Dec/2026 13:11:59] "POST / HTTP/1.1" 204 -
+127.0.0.1 - - [22/Dec/2026 13:11:59] "POST / HTTP/1.1" 204 -
+127.0.0.1 - - [22/Dec/2026 13:12:00] "POST / HTTP/1.1" 204 -
+127.0.0.1 - - [22/Dec/2026 13:12:00] "POST / HTTP/1.1" 204 -
+127.0.0.1 - - [22/Dec/2026 13:12:00] "POST / HTTP/1.1" 204 -
+PDF snapshot and extended workflow tests passed
+Signup, assignment, revocation and read-only checks passed
+Delivery adapter, suppression window and audit checks passed
+
+devices ASSET INVENTORY
+
+Smart devices
+＋ Register device
+⌁
+on
+Heat p
+automation ORCHESTRATION
+
+Automation rules
+＋ Create rule
+⌘
+Idle cutoff 
+alerts OPERATIONS
+
+Alerts & incidents
+Resolve all
+!
+DeliveryTest · 
+billing FINANCE
+
+Utility billing
+Export statements
+Outstanding
+USD 3
+analytics REPORTING
+
+Performance analytics
+Export report
+
+30-DAY TREND
+reports Monthly
+Daily
+Grid
+Ranking
+Devices
+Loads
+Solar
+Sensors
+Goals
+operations WORKSPACE
+
+Operations
+My account and reports
+Profile
+Channel
+dialog False 
+browser PASS
+PASS: device, site, rule and browser-created goal persisted across MySQL and API restart
+PASS: expired bearer session denied
+Final browser repeat with saved dashboard widget rendering
+
+devices ASSET INVENTORY
+
+Smart devices
+＋ Register device
+⌁
+on
+Heat p
+automation ORCHESTRATION
+
+Automation rules
+＋ Create rule
+⌘
+Idle cutoff 
+alerts OPERATIONS
+
+Alerts & incidents
+Resolve all
+!
+DeliveryTest · 
+billing FINANCE
+
+Utility billing
+Export statements
+Outstanding
+USD 3
+analytics REPORTING
+
+Performance analytics
+Export report
+
+30-DAY TREND
+reports Monthly
+Daily
+Grid
+Ranking
+Devices
+Loads
+Solar
+Sensors
+Goals
+operations WORKSPACE
+
+Operations
+My account and reports
+Profile
+Channel
+dialog False 
+browser PASS

@@ -1,0 +1,107 @@
+SEM | QUICK DEMO | PRIVATE - hide passwords before sharing your screen
+CMD = Windows terminal. SQL = mysql> or Workbench. Run one step at a time.
+
+1. START | CMD inside your original project folder
+Open Docker Desktop first. Use your existing Compose project name.
+docker compose -p shemsfinal up -d
+docker compose -p shemsfinal ps
+
+GUI     http://localhost:8000
+Health  http://localhost:8000/api/health
+
+2. DEFAULT LOGINS | Use your current passwords if changed
+GUI             Username          Password
+Manager         shems_app         Manager-Local-26!
+Admin           platform          Admin-Local-26!
+Technician      shems_tech        Repair-Local-26!
+Viewer          shems_readonly    Viewer-Local-26!
+
+MySQL           Username          Password
+Full access     root              LocalRoot_OnlyChange!
+Read only       shems_readonly    ChangeMe_SHEMS_Read_2026!
+Manager SQL     shems_app         ChangeMe_SHEMS_App_2026!
+Technician SQL  shems_tech        ChangeMe_SHEMS_Tech_2026!
+
+3. OPEN SQL | CMD window 1. Password typing is invisible.
+docker exec -it shems-mysql mysql -u root -p smart_home_energy_management
+
+SQL | Workbench users can start here. Run one statement at a time.
+USE smart_home_energy_management;
+SELECT DATABASE(), CURRENT_USER();
+SHOW TABLES;
+DESCRIBE USER_PHONE;
+
+4. LIVE MONITOR | CMD window 2. Leave window 1 open.
+First enter the container shell:
+docker exec -it shems-mysql bash
+
+BASH | Paste the entire next line. Enter the MySQL read-only password once.
+while true; do echo "SELECT audit_id,action_verb,target_entity_type,target_entity_id,occurred_at FROM AUDIT_LOG_ENTRY ORDER BY audit_id DESC LIMIT 5;"; sleep 5; done | mysql -u shems_readonly -p -t -n smart_home_energy_management
+
+Newest five audit entries repeat every 2 seconds. Watch the ID increase.
+Stop with Ctrl+C. Type exit to leave Bash. This shows logged changes only.
+Fallback in SQL window 1: run this, then press Up Arrow and Enter to repeat.
+SELECT audit_id,action_verb,target_entity_type FROM AUDIT_LOG_ENTRY ORDER BY audit_id DESC LIMIT 5;
+
+5. GUI TO SQL | BONUS: SELECT, INSERT, UPDATE, DELETE
+GUI: Sign in as shems_app (seed user 1). Reports > Goals shows a SELECT.
+SQL: Run both queries before and after each save.
+SELECT preferred_language FROM USER WHERE user_id=1;
+SELECT * FROM USER_PHONE WHERE user_id=1;
+
+GUI: Operations > Profile. Note the original language. Use an unused number.
+Save 1: Language ar, Phone +12025550123, Remove phone empty.
+Expect UPDATE language and INSERT phone. Check the monitor and rerun SELECT.
+Save 2: Restore language (seed en), Phone empty, Remove phone +12025550123.
+Expect DELETE of only the added number. Never remove the original phone.
+
+6. SQL TO GUI | Change the manager's existing goal, then restore it
+GUI: As shems_app open Reports > Goals, site 1. Find Annual grid budget.
+SQL: Use a fresh root session. Continue ONLY if goal 1 is site 1, target 9500.
+SELECT * FROM ENERGY_GOAL WHERE goal_id=1;
+
+SQL: Change the target. Expect 1 affected row.
+UPDATE ENERGY_GOAL SET target_value=9900 WHERE goal_id=1 AND building_id=1 AND target_value=9500;
+COMMIT;
+
+GUI: Run Goals again. Show 9900 instead of 9500.
+SQL: Restore only if your update changed one row.
+UPDATE ENERGY_GOAL SET target_value=9500 WHERE goal_id=1 AND building_id=1 AND target_value=9900;
+COMMIT;
+GUI: Run Goals again. Show 9500. Audit history stays.
+
+7. BONUS | Enhancements - trigger, procedures, index and live audit
+SHOW CREATE TRIGGER bd_user_phone;
+SHOW PROCEDURE STATUS WHERE Db=DATABASE();
+SHOW INDEX FROM DEVICE_READING;
+Explain: The trigger prevents deleting the last phone. Section 4 shows auditing.
+
+8. BONUS | Views and alias views (MySQL has no native CREATE SYNONYM)
+SHOW FULL TABLES WHERE Table_type='VIEW';
+SELECT bill_id,balance_due FROM v_monthly_bill_summary LIMIT 5;
+SHOW CREATE VIEW device_activity;
+SHOW CREATE VIEW account_bill_summary;
+SELECT COUNT(*) FROM device_activity;
+SELECT COUNT(*) FROM v_device_reading_detail;
+The last two counts should match.
+
+9. BONUS | User control
+SQL in root window:
+SHOW GRANTS FOR 'shems_readonly'@'%';
+SHOW GRANTS FOR 'shems_web'@'%';
+SELECT * FROM ROLE_PERMISSION;
+
+CMD in a new window:
+docker exec -it shems-mysql mysql -u shems_readonly -p smart_home_energy_management
+
+SQL in read-only window: SELECT works. UPDATE should be denied.
+SELECT CURRENT_USER();
+SELECT user_id,full_name FROM USER LIMIT 3;
+UPDATE USER SET full_name='Test' WHERE 1=0;
+WHERE 1=0 protects all rows. Zero rows changed is NOT a permission error.
+GUI: Compare platform > Administration with the viewer's limited menu.
+
+10. FINISH
+SQL: exit
+CMD: optional stop from project folder. Keep your database volume.
+docker compose -p shemsfinal stop

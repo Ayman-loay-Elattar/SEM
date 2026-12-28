@@ -1,0 +1,8 @@
+digraph Model {rankdir=LR;graph[ranksep=.4,nodesep=.17];node[shape=box style="filled,rounded" color="#467b8c" fillcolor="#e6f5f4" fontname="Helvetica-Bold" fontsize=12];edge[color="#438391"];
+MONITORED_ENTITY -> x0 [arrowhead=none]; x0 [shape=diamond label="1" fillcolor="#ffebbd"]; x0 -> { BUILDING HARDWARE_ASSET SPACE CIRCUIT };
+BUILDING -> x1 [arrowhead=none]; x1 [shape=diamond label="1" fillcolor="#ffebbd"]; x1 -> { RESIDENTIAL_BUILDING COMMERCIAL_BUILDING };
+HARDWARE_ASSET -> x2 [arrowhead=none]; x2 [shape=diamond label="1" fillcolor="#ffebbd"]; x2 -> { ELECTRICAL_PANEL GATEWAY_HUB SMART_DEVICE UTILITY_METER ENVIRONMENTAL_SENSOR INVERTER BATTERY_STORAGE };
+SMART_DEVICE -> x3 [arrowhead=none]; x3 [shape=diamond label="0..1" fillcolor="#ffebbd"]; x3 -> { HVAC_DEVICE SMART_APPLIANCE EV_CHARGER };
+EQUIPMENT_MODEL -> x4 [arrowhead=none]; x4 [shape=diamond label="0..1" fillcolor="#ffebbd"]; x4 -> { SMART_DEVICE_MODEL };
+ALERT -> x5 [arrowhead=none]; x5 [shape=diamond label="1" fillcolor="#ffebbd"]; x5 -> { THRESHOLD_ALERT FAULT_ALERT };
+CONTROL_COMMAND -> x6 [arrowhead=none]; x6 [shape=diamond label="1" fillcolor="#ffebbd"]; x6 -> { DR_COMMAND MANUAL_COMMAND SCENE_COMMAND RULE_COMMAND };}

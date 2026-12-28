@@ -1,0 +1,58 @@
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: shems-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-LocalRoot_OnlyChange!}
+      MYSQL_DATABASE: smart_home_energy_management
+    ports:
+    - "127.0.0.1:3307:3306"
+    volumes:
+      - shems_mysql_data:/var/lib/mysql
+      - ./sql/01_schema.sql:/docker-entrypoint-initdb.d/01_schema.sql:ro
+      - ./sql/02_seed.sql:/docker-entrypoint-initdb.d/02_seed.sql:ro
+      - ./sql/03_views.sql:/docker-entrypoint-initdb.d/03_views.sql:ro
+      - ./sql/04_routines.sql:/docker-entrypoint-initdb.d/04_routines.sql:ro
+      - ./sql/05_users.sql:/docker-entrypoint-initdb.d/05_users.sql:ro
+    healthcheck:
+      test: ["CMD","mysqladmin","ping","-h","127.0.0.1"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+  web:
+    build: .
+    environment: &db
+      DB_HOST: mysql
+      DB_PASSWORD: ${DB_PASSWORD:-Classroom_Web_2026!}
+    depends_on:
+      mysql:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:8000:8000"
+    restart: unless-stopped
+  worker:
+    build: .
+    command: ["python","worker.py"]
+    environment:
+      <<: *db
+      NOTIFY_URL: ${NOTIFY_URL:-}
+      NOTIFY_TOKEN: ${NOTIFY_TOKEN:-}
+    depends_on:
+      mysql:
+        condition: service_healthy
+    restart: unless-stopped
+  backup:
+    image: mysql:8.0
+    entrypoint: ["sh","/backup.sh"]
+    depends_on:
+      mysql:
+        condition: service_healthy
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-LocalRoot_OnlyChange!}
+    volumes:
+      - ./tools/backup.sh:/backup.sh:ro
+      - ./backups:/backups
+    restart: unless-stopped
+volumes:
+  shems_mysql_data:
