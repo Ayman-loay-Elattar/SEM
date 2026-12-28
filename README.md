@@ -1,8 +1,10 @@
-# SHEMS • Smart Home Energy Management System
+# SEM • Smart Home Energy Management System
 
-Open the original dashboard with MySQL-backed sign-in, reporting, site controls and a separate worker for scheduled actions. All business records use the same database. For verification status and deployment limits see docs/validation_notes.md. Use this as a local college demonstration.
+Make every watt count. SHEMS brings smart home energy, devices, and site operations together in one dashboard. Monitor energy activity, control connected devices, track sensor alerts, and explore reports and goals—all backed by a structured MySQL database.
 
-**Fresh installation only.** The database name is smart_home_energy_management. Script 01 drops any existing database of this name. Script 99 also drops the four demo SQL principals. Export earlier work first. Previous in-memory operations and SQLite signups are not imported. Do not point these scripts at a shared server.
+Built as a full-stack demonstration, SHEMS combines a web interface, a FastAPI application, MySQL, and a background worker for scheduled actions. Run the services together with Docker Compose, or start the app and worker locally.
+
+From live device controls to long-term energy insights, SHEMS helps make a smarter home easier to understand and manage.
 
 ## Start with Docker Desktop
 
